@@ -1,0 +1,386 @@
+
+/* =========================
+   1. Global Reset
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   2. Header & Navigation
+========================= */
+
+header {
+    width: 100%;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    z-index: 1000;
+}
+
+/* Logo */
+
+nav img {
+    display: block;
+    width: 120px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Navigation Links */
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #2563eb;
+}
+
+
+/* =========================
+   3. Main Section
+========================= */
+
+main {
+    min-height: 100vh;
+    padding: 110px 20px 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+}
+
+section h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+section > p {
+    font-size: 17px;
+    color: #64748b;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   4. Chat Messages
+========================= */
+
+#chat-messages {
+    width: 100%;
+    max-height: 400px;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-bottom: 25px;
+    padding: 5px;
+
+    text-align: left;
+    scroll-behavior: smooth;
+}
+
+/* Individual Message */
+
+.chat-message {
+    width: fit-content;
+    max-width: 85%;
+
+    padding: 14px 18px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #1e293b;
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* User Message */
+
+.chat-message.user-message {
+    align-self: flex-end;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+    border-bottom-right-radius: 3px;
+}
+
+/* AI Message */
+
+.chat-message.ai-message {
+    align-self: flex-start;
+
+    background-color: #ffffff;
+    color: #1e293b;
+
+    border-color: #e2e8f0;
+
+    border-bottom-left-radius: 3px;
+}
+
+
+/* =========================
+   5. Chat Form
+========================= */
+
+form {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+form:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Input Label */
+
+form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Text Input */
+
+form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 14px;
+
+    border: none;
+    outline: none;
+
+    font-size: 16px;
+    color: #1e293b;
+
+    background: transparent;
+}
+
+form input::placeholder {
+    color: #94a3b8;
+}
+
+/* Ask AI Button */
+
+form button {
+    padding: 14px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                opacity 0.3s ease;
+}
+
+form button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Disabled Button */
+
+form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   6. Chat Scrollbar
+========================= */
+
+#chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* =========================
+   7. Responsive Design
+========================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 0 4%;
+        height: 70px;
+    }
+
+    nav img {
+        width: 90px;
+        height: 50px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 100px 15px 30px;
+    }
+
+    section h1 {
+        font-size: 30px;
+    }
+
+    section > p {
+        font-size: 15px;
+    }
+
+    #chat-messages {
+        max-height: 350px;
+    }
+
+    .chat-message {
+        max-width: 90%;
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+
+    form {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    form input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    form button {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================
+   8. Extra Small Screens
+========================= */
+
+@media (max-width: 380px) {
+
+    nav ul {
+        gap: 8px;
+    }
+
+    nav ul li a {
+        font-size: 11px;
+    }
+
+    nav img {
+        width: 75px;
+    }
+
+    section h1 {
+        font-size: 26px;
+    }
+
+    form button {
+        padding: 11px 10px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Sahil Intelligence - Your AI assistant" />
+
+    <title>Sahil Intelligence | AI Assistant</title>
+
+    <link rel="stylesheet" href="./index.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header>
+      <nav aria-label="Main navigation">
+        <!-- Logo -->
+        <a href="/" aria-label="Sahil Intelligence Home">
+          <img
+            src="./image.png"
+            alt="Sahil Intelligence Logo"
+            width="120"
+            height="60"
+          />
+        </a>
+
+        <!-- Navigation Links -->
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <section aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Welcome to Sahil Intelligence</h1>
+
+        <p>Ask anything. Get intelligent answers.</p>
+
+        <div id="chat-messages" aria-live="polite"></div>
+
+        <!-- AI Input Form -->
+        <form action="#" method="get" id="chat-from">
+          <label for="user-prompt"> Ask your question </label>
+
+          <input
+            type="text"
+            id="user-prompt"
+            name="prompt"
+            placeholder="Ask me anything..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit" id="send-button">Ask AI</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
